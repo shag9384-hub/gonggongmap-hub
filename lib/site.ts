@@ -1,0 +1,49 @@
+export const SITE = {
+  name: "공공맵",
+  domain: "gonggongmap.com",
+  tagline: "공공데이터로 찾는 생활 지도",
+  title: "공공맵 — 공공데이터로 한눈에 찾는 생활 지도",
+  description:
+    "달빛어린이병원과 무료 공영주차장을 공공데이터로 정리한 생활 정보 허브입니다. 밤에 아이가 아플 때, 주말 나들이에 주차할 곳이 필요할 때 바로 쓸 수 있는 지도와 이용 가이드, 데이터 출처를 안내합니다.",
+  keywords: [
+    "공공맵",
+    "공공데이터",
+    "생활 정보",
+    "달빛어린이병원",
+    "야간 소아과",
+    "무료 공영주차장",
+    "무료 주차",
+    "공공데이터포털",
+    "생활 지도",
+  ],
+  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://gonggongmap.com",
+  adsenseId: process.env.NEXT_PUBLIC_ADSENSE_ID || "",
+  contactEmail: "shag9384@gmail.com",
+  github: "https://github.com/shag9384-hub",
+  updated: "2026-11-30",
+  established: "2026년 11월",
+} as const;
+
+export const SERVICES = {
+  dalbit: {
+    name: "달빛찾기",
+    url: "https://dalbit.gonggongmap.com",
+    emoji: "🌙",
+    category: "야간·휴일 소아 진료",
+  },
+  parking: {
+    name: "무료주차찾기",
+    url: "https://parking.gonggongmap.com",
+    emoji: "🅿️",
+    category: "무료 공영주차장",
+  },
+} as const;
+
+/** 절대 URL */
+export function absUrl(path = "/"): string {
+  return SITE.url + (path.startsWith("/") ? path : "/" + path);
+}
+
+export function contactMailto(subject = "공공맵 문의") {
+  return `mailto:${SITE.contactEmail}?subject=${encodeURIComponent(subject)}`;
+}
