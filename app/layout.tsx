@@ -16,7 +16,14 @@ const GOOGLE_SITE_VERIFICATIONS = Array.from(
   )
 );
 
-const NAVER_SITE_VERIFICATION = process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION?.trim();
+// 네이버 서치어드바이저 소유확인 — 환경변수 없이도 항상 출력되도록 기본값을 함께 둔다
+const NAVER_SITE_VERIFICATIONS = Array.from(
+  new Set(
+    ["98269189b032a5ebf810bb176f936986f3a14c5b", process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION].filter(
+      (v): v is string => Boolean(v && v.trim())
+    )
+  )
+);
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -60,7 +67,7 @@ export const metadata: Metadata = {
   verification: {
     google: GOOGLE_SITE_VERIFICATIONS,
     other: {
-      ...(NAVER_SITE_VERIFICATION ? { "naver-site-verification": NAVER_SITE_VERIFICATION } : {}),
+      "naver-site-verification": NAVER_SITE_VERIFICATIONS,
       ...(SITE.adsenseId ? { "google-adsense-account": SITE.adsenseId } : {}),
     },
   },
