@@ -17,7 +17,10 @@ export const SITE = {
     "생활 지도",
   ],
   url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://gonggongmap.com",
-  adsenseId: process.env.NEXT_PUBLIC_ADSENSE_ID || "",
+  // 구글 애드센스 게시자 ID — 환경변수를 따로 설정하지 않아도 계정 기본값을 쓴다.
+  adsenseId: process.env.NEXT_PUBLIC_ADSENSE_ID || "ca-pub-6276301031742679",
+  // 광고 단위(AdSlot)는 실제 광고 슬롯 ID를 넣을 때까지 렌더링하지 않는다.
+  adsenseUnitClient: process.env.NEXT_PUBLIC_ADSENSE_UNIT_CLIENT || "",
   contactEmail: "shag9384@gmail.com",
   github: "https://github.com/shag9384-hub",
   updated: "2026-11-30",
