@@ -1,7 +1,7 @@
 export type ServiceStat = { label: string; value: string };
 
 export type Service = {
-  slug: "dalbit" | "parking" | "pharmacy" | "ev" | "next";
+  slug: "dalbit" | "parking" | "pharmacy" | "ev" | "camping" | "next";
   emoji: string;
   name: string;
   subtitle: string;
@@ -13,7 +13,7 @@ export type Service = {
   dataNote: string;
   updated: string;
   status: "live" | "soon";
-  accent: "moon" | "parking" | "pharmacy" | "ev" | "soon";
+  accent: "moon" | "parking" | "pharmacy" | "ev" | "camping" | "soon";
 };
 
 export const SERVICES: Service[] = [
@@ -114,9 +114,33 @@ export const SERVICES: Service[] = [
     accent: "ev",
   },
   {
+    slug: "camping",
+    emoji: "🏕️",
+    name: "캠핑찾기",
+    subtitle: "전국 등록 캠핑장 · 오토캠핑·글램핑·카라반",
+    url: "https://camping.gonggongmap.com",
+    href: "https://camping.gonggongmap.com",
+    description:
+      "주말 가족 캠핑이나 차박·글램핑을 떠나기 전, 등록된 합법 야영장인지 먼저 확인하세요. 전국 등록 캠핑장 4,664곳의 위치와 시설 유형(일반·오토·글램핑·카라반), 반려동물 동반·전기·온수 여부를 시·도와 시·군·구별로 정리했습니다.",
+    stats: [
+      { label: "등록 캠핑장", value: "4,664곳" },
+      { label: "지역 페이지", value: "1,720p" },
+      { label: "유형 분류", value: "4가지" },
+    ],
+    bullets: [
+      "일반야영장·자동차야영장·글램핑·카라반 구분",
+      "반려동물 동반·전기·온수·와이파이 시설 확인",
+      "지도 길찾기·예약 링크 바로 연결",
+    ],
+    dataNote: "한국관광공사 고캠핑·행정안전부 전국야영장표준데이터 · 2026.12.01 수집",
+    updated: "2026-12-01",
+    status: "live",
+    accent: "camping",
+  },
+  {
     slug: "next",
     emoji: "🔜",
-    name: "5호 공공생활 지도",
+    name: "6호 공공생활 지도",
     subtitle: "다음 주제를 고르는 중입니다",
     url: null,
     href: "/contact",

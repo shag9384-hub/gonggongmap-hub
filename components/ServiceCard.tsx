@@ -26,6 +26,12 @@ const ACCENT: Record<Service["accent"], { ring: string; badge: string; emoji: st
     emoji: "bg-amber-50",
     dot: "bg-amber-600",
   },
+  camping: {
+    ring: "border-emerald-200 hover:border-emerald-600",
+    badge: "bg-emerald-50 text-emerald-700",
+    emoji: "bg-emerald-50",
+    dot: "bg-emerald-600",
+  },
   soon: {
     ring: "border-dashed border-ink-300 hover:border-ink-400",
     badge: "bg-ink-100 text-ink-600",

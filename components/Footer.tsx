@@ -61,7 +61,17 @@ export default function Footer() {
                   ⚡ 전기차찾기 — 전기차 충전소
                 </a>
               </li>
-              <li className="text-ink-400">🔜 5호 공공생활 지도 준비 중</li>
+              <li>
+                <a
+                  href="https://camping.gonggongmap.com"
+                  className="hover:text-ink-900"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  🏕️ 캠핑찾기 — 등록 캠핑장·야영장
+                </a>
+              </li>
+              <li className="text-ink-400">🔜 6호 공공생활 지도 준비 중</li>
             </ul>
           </div>
 
@@ -94,8 +104,8 @@ export default function Footer() {
           <div>
             <p className="text-[13px] font-bold text-ink-900">데이터 출처</p>
             <p className="mt-2.5 text-[13px] leading-relaxed text-ink-500">
-              중앙응급의료센터 응급의료포털 E-Gen, 행정안전부·지방자치단체 전국주차장정보표준데이터, 한국환경공단
-              전국전기차충전소표준데이터(공공데이터포털). 공개 자료를 가공해 제공하며 실제 운영과 다를 수 있습니다.
+              중앙응급의료센터 응급의료포털 E-Gen, 행정안전부·지방자치단체 전국주차장정보표준데이터·전국야영장표준데이터, 한국환경공단
+              전국전기차충전소표준데이터, 한국관광공사 고캠핑(공공데이터포털). 공개 자료를 가공해 제공하며 실제 운영과 다를 수 있습니다.
             </p>
             <a href={contactMailto("데이터 오류 제보")} className="mt-2 inline-block text-[12px] font-semibold text-brand-700 hover:underline">
               정보 오류 제보하기

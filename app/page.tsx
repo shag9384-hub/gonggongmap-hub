@@ -47,6 +47,12 @@ const SITUATIONS = [
     links: [{ label: "전기차찾기에서 찾기", href: "https://ev.gonggongmap.com", external: true }],
   },
   {
+    emoji: "🏕️",
+    title: "주말 캠핑, 등록된 야영장을 찾아요",
+    body: "일반·오토캠핑·글램핑·카라반 등 원하는 유형과 반려동물 동반, 전기·온수 여부를 미리 확인하고 출발하세요.",
+    links: [{ label: "캠핑찾기에서 찾기", href: "https://camping.gonggongmap.com", external: true }],
+  },
+  {
     emoji: "🏙️",
     title: "이사 온 동네가 낯설어요",
     body: "야간 진료, 무료 주차, 문 연 약국, 공공 와이파이까지. 공공데이터로 확인할 수 있는 동네 생활 정보를 한 번에 정리했습니다.",
@@ -107,6 +113,13 @@ const SOURCES = [
     date: "2026.12.01 수집",
     href: "https://ev.gonggongmap.com",
   },
+  {
+    service: "캠핑찾기",
+    data: "전국 등록 야영장 현황 (등록 캠핑장 4,664곳)",
+    org: "한국관광공사 고캠핑·행정안전부 전국야영장표준데이터",
+    date: "2026.12.01 수집",
+    href: "https://camping.gonggongmap.com",
+  },
 ];
 
 export default function HomePage() {
@@ -160,7 +173,7 @@ export default function HomePage() {
           </h1>
           <p className="mt-4 max-w-2xl text-[14.5px] leading-relaxed text-white/75 sm:text-[16.5px]">
             아이가 아픈 밤에 문을 연 소아과, 주말 나들이에 주차비 걱정 없는 공영주차장, 밤늦게 문을 연 약국,
-            장거리 가기 전 확인하는 전기차 충전소. 흩어져 있던 공공데이터를 생활에 바로 쓸 수 있는 형태로 정리했습니다.
+            장거리 가기 전 확인하는 전기차 충전소와 등록 캠핑장까지. 흩어져 있던 공공데이터를 생활에 바로 쓸 수 있는 형태로 정리했습니다.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-2">
@@ -185,19 +198,25 @@ export default function HomePage() {
             >
               ⚡ 전기차찾기 열기
             </a>
+            <a
+              href="https://camping.gonggongmap.com"
+              className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
+            >
+              🏕️ 캠핑찾기 열기
+            </a>
           </div>
 
           <dl className="mt-8 grid max-w-xl grid-cols-3 gap-3 border-t border-white/15 pt-5 text-[13px] text-white/70">
             <div>
               <dt className="text-[11.5px]">운영 중인 서비스</dt>
               <dd className="mt-0.5 text-[19px] font-extrabold text-white">
-                4<span className="ml-0.5 text-[12px] font-semibold text-white/70">개</span>
+                5<span className="ml-0.5 text-[12px] font-semibold text-white/70">개</span>
               </dd>
             </div>
             <div>
               <dt className="text-[11.5px]">정리한 기관·시설</dt>
               <dd className="mt-0.5 text-[19px] font-extrabold text-white">
-                71,484<span className="ml-0.5 text-[12px] font-semibold text-white/70">곳</span>
+                76,148<span className="ml-0.5 text-[12px] font-semibold text-white/70">곳</span>
               </dd>
             </div>
             <div>
@@ -219,7 +238,7 @@ export default function HomePage() {
               지금 운영 중인 공공생활 지도
             </h2>
             <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-500">
-              네 서비스 모두 회원가입 없이 쓸 수 있고, 같은 공공데이터 원칙으로 정리했습니다. 다섯 번째 지도도 같은
+              다섯 서비스 모두 회원가입 없이 쓸 수 있고, 같은 공공데이터 원칙으로 정리했습니다. 여섯 번째 지도도 같은
               방식으로 준비하고 있습니다.
             </p>
           </div>
@@ -394,7 +413,7 @@ export default function HomePage() {
             밤이든 주말이든, 확인할 곳은 하나로
           </h2>
           <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-white/75">
-            달빛찾기·무료주차찾기·약국찾기·전기차찾기는 같은 공공맵 아래에서 같은 원칙으로 운영됩니다. 필요한
+            달빛찾기·무료주차찾기·약국찾기·전기차찾기·캠핑찾기는 같은 공공맵 아래에서 같은 원칙으로 운영됩니다. 필요한
             서비스를 고르고, 방문 전에 전화 한 통만 더하면 대부분의 헛걸음을 줄일 수 있습니다.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
@@ -418,6 +437,12 @@ export default function HomePage() {
               className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
             >
               ⚡ 가까운 충전소 찾기
+            </a>
+            <a
+              href="https://camping.gonggongmap.com"
+              className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
+            >
+              🏕️ 등록 캠핑장 찾기
             </a>
           </div>
         </div>
