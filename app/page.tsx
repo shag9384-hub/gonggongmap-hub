@@ -35,6 +35,18 @@ const SITUATIONS = [
     ],
   },
   {
+    emoji: "💊",
+    title: "밤 11시, 약국부터 닫아요",
+    body: "진료를 받고 나서 조제할 곳이 없으면 다음 날까지 기다려야 합니다. 지금 문을 연 약국을 먼저 확인하고, 처방전 조제가 가능한지 전화로 물어보세요.",
+    links: [{ label: "약국찾기에서 찾기", href: "https://pharmacy.gonggongmap.com", external: true }],
+  },
+  {
+    emoji: "⚡",
+    title: "장거리 출발 전, 충전기가 급해요",
+    body: "경로 위 충전소의 급속·완속 구분과 커넥터 타입을 미리 봐 두면 헛걸음을 줄일 수 있습니다. 내 차 커넥터와 맞는지 먼저 확인하세요.",
+    links: [{ label: "전기차찾기에서 찾기", href: "https://ev.gonggongmap.com", external: true }],
+  },
+  {
     emoji: "🏙️",
     title: "이사 온 동네가 낯설어요",
     body: "야간 진료, 무료 주차, 문 연 약국, 공공 와이파이까지. 공공데이터로 확인할 수 있는 동네 생활 정보를 한 번에 정리했습니다.",
@@ -80,6 +92,20 @@ const SOURCES = [
     org: "행정안전부·지방자치단체 (공공데이터포털)",
     date: "2026.11.29 수집",
     href: "https://parking.gonggongmap.com",
+  },
+  {
+    service: "약국찾기",
+    data: "전국 약국 목록·요일별 영업시간·심야 운영 약국 (24,953곳)",
+    org: "중앙응급의료센터 응급의료포털 E-Gen",
+    date: "2026.11.30 수집",
+    href: "https://pharmacy.gonggongmap.com",
+  },
+  {
+    service: "전기차찾기",
+    data: "전국전기차충전소표준데이터 (공용 충전소 33,954곳·충전기 98,481기)",
+    org: "한국환경공단·한국전력공사 (공공데이터포털)",
+    date: "2026.12.01 수집",
+    href: "https://ev.gonggongmap.com",
   },
 ];
 
@@ -133,11 +159,11 @@ export default function HomePage() {
             <span className="text-brand-200">생활 지도, 공공맵</span>
           </h1>
           <p className="mt-4 max-w-2xl text-[14.5px] leading-relaxed text-white/75 sm:text-[16.5px]">
-            아이가 아픈 밤에 문을 연 소아과, 주말 나들이에 주차비 걱정 없는 공영주차장. 흩어져 있던 공공데이터를
-            생활에 바로 쓸 수 있는 형태로 정리했습니다.
+            아이가 아픈 밤에 문을 연 소아과, 주말 나들이에 주차비 걱정 없는 공영주차장, 밤늦게 문을 연 약국,
+            장거리 가기 전 확인하는 전기차 충전소. 흩어져 있던 공공데이터를 생활에 바로 쓸 수 있는 형태로 정리했습니다.
           </p>
 
-          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-wrap items-center gap-2">
             <a href="https://dalbit.gonggongmap.com" className="btn bg-white text-brand-900 hover:bg-brand-50">
               🌙 달빛찾기 열기
             </a>
@@ -147,25 +173,37 @@ export default function HomePage() {
             >
               🅿️ 무료주차찾기 열기
             </a>
+            <a
+              href="https://pharmacy.gonggongmap.com"
+              className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
+            >
+              💊 약국찾기 열기
+            </a>
+            <a
+              href="https://ev.gonggongmap.com"
+              className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
+            >
+              ⚡ 전기차찾기 열기
+            </a>
           </div>
 
           <dl className="mt-8 grid max-w-xl grid-cols-3 gap-3 border-t border-white/15 pt-5 text-[13px] text-white/70">
             <div>
               <dt className="text-[11.5px]">운영 중인 서비스</dt>
               <dd className="mt-0.5 text-[19px] font-extrabold text-white">
-                2<span className="ml-0.5 text-[12px] font-semibold text-white/70">개</span>
+                4<span className="ml-0.5 text-[12px] font-semibold text-white/70">개</span>
               </dd>
             </div>
             <div>
-              <dt className="text-[11.5px]">정리한 기관·주차장</dt>
+              <dt className="text-[11.5px]">정리한 기관·시설</dt>
               <dd className="mt-0.5 text-[19px] font-extrabold text-white">
-                12,577<span className="ml-0.5 text-[12px] font-semibold text-white/70">곳</span>
+                71,484<span className="ml-0.5 text-[12px] font-semibold text-white/70">곳</span>
               </dd>
             </div>
             <div>
-              <dt className="text-[11.5px]">커버 지역</dt>
+              <dt className="text-[11.5px]">커버 시·군·구</dt>
               <dd className="mt-0.5 text-[19px] font-extrabold text-white">
-                17<span className="ml-0.5 text-[12px] font-semibold text-white/70">개 시·도</span>
+                805<span className="ml-0.5 text-[12px] font-semibold text-white/70">곳</span>
               </dd>
             </div>
           </dl>
@@ -181,7 +219,7 @@ export default function HomePage() {
               지금 운영 중인 공공생활 지도
             </h2>
             <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-500">
-              두 서비스 모두 회원가입 없이 쓸 수 있고, 같은 공공데이터 원칙으로 정리했습니다. 세 번째 지도도 같은
+              네 서비스 모두 회원가입 없이 쓸 수 있고, 같은 공공데이터 원칙으로 정리했습니다. 다섯 번째 지도도 같은
               방식으로 준비하고 있습니다.
             </p>
           </div>
@@ -201,8 +239,8 @@ export default function HomePage() {
             지금 필요한 생활 정보부터
           </h2>
           <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-500">
-            상황을 고르면 바로 쓸 수 있는 서비스와 읽을 거리로 연결합니다. 네 가지 모두 실제로 가장 많이 들어오는
-            질문에서 출발했습니다.
+            상황을 고르면 바로 쓸 수 있는 서비스와 읽을 거리로 연결합니다. 모두 실제로 가장 많이 들어오는 질문에서
+            출발했습니다.
           </p>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -356,10 +394,10 @@ export default function HomePage() {
             밤이든 주말이든, 확인할 곳은 하나로
           </h2>
           <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-white/75">
-            달빛찾기와 무료주차찾기는 같은 공공맵 아래에서 같은 원칙으로 운영됩니다. 필요한 서비스를 고르고, 방문
-            전에 전화 한 통만 더하면 대부분의 헛걸음을 줄일 수 있습니다.
+            달빛찾기·무료주차찾기·약국찾기·전기차찾기는 같은 공공맵 아래에서 같은 원칙으로 운영됩니다. 필요한
+            서비스를 고르고, 방문 전에 전화 한 통만 더하면 대부분의 헛걸음을 줄일 수 있습니다.
           </p>
-          <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+          <div className="mt-5 flex flex-wrap gap-2">
             <a href="https://dalbit.gonggongmap.com" className="btn bg-white text-brand-900 hover:bg-brand-50">
               🌙 야간·휴일 소아 진료 찾기
             </a>
@@ -368,6 +406,18 @@ export default function HomePage() {
               className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
             >
               🅿️ 무료 공영주차장 찾기
+            </a>
+            <a
+              href="https://pharmacy.gonggongmap.com"
+              className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
+            >
+              💊 지금 문 연 약국 찾기
+            </a>
+            <a
+              href="https://ev.gonggongmap.com"
+              className="btn border border-white/25 bg-white/5 text-white hover:bg-white/10"
+            >
+              ⚡ 가까운 충전소 찾기
             </a>
           </div>
         </div>

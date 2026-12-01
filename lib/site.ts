@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "공공데이터로 찾는 생활 지도",
   title: "공공맵 — 공공데이터로 한눈에 찾는 생활 지도",
   description:
-    "달빛어린이병원과 무료 공영주차장을 공공데이터로 정리한 생활 정보 허브입니다. 밤에 아이가 아플 때, 주말 나들이에 주차할 곳이 필요할 때 바로 쓸 수 있는 지도와 이용 가이드, 데이터 출처를 안내합니다.",
+    "달빛어린이병원, 무료 공영주차장, 문 연 약국, 전기차 충전소를 공공데이터로 정리한 생활 정보 허브입니다. 밤에 아이가 아플 때, 주말 나들이에 주차할 곳이 필요할 때, 늦은 밤 약국을 찾을 때 바로 쓸 수 있는 지도와 이용 가이드, 데이터 출처를 안내합니다.",
   keywords: [
     "공공맵",
     "공공데이터",
@@ -13,6 +13,10 @@ export const SITE = {
     "야간 소아과",
     "무료 공영주차장",
     "무료 주차",
+    "야간 약국",
+    "심야 약국",
+    "전기차 충전소",
+    "급속 충전기",
     "공공데이터포털",
     "생활 지도",
   ],
@@ -23,7 +27,7 @@ export const SITE = {
   adsenseUnitClient: process.env.NEXT_PUBLIC_ADSENSE_UNIT_CLIENT || "",
   contactEmail: "shag9384@gmail.com",
   github: "https://github.com/shag9384-hub",
-  updated: "2026-11-30",
+  updated: "2026-12-01",
   established: "2026년 11월",
 } as const;
 
@@ -39,6 +43,18 @@ export const SERVICES = {
     url: "https://parking.gonggongmap.com",
     emoji: "🅿️",
     category: "무료 공영주차장",
+  },
+  pharmacy: {
+    name: "약국찾기",
+    url: "https://pharmacy.gonggongmap.com",
+    emoji: "💊",
+    category: "심야·공휴일 약국",
+  },
+  ev: {
+    name: "전기차찾기",
+    url: "https://ev.gonggongmap.com",
+    emoji: "⚡",
+    category: "전기차 충전소",
   },
 } as const;
 

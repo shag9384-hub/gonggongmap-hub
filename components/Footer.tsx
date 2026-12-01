@@ -41,7 +41,27 @@ export default function Footer() {
                   🅿️ 무료주차찾기 — 무료 공영주차장
                 </a>
               </li>
-              <li className="text-ink-400">🔜 3호 공공생활 지도 준비 중</li>
+              <li>
+                <a
+                  href="https://pharmacy.gonggongmap.com"
+                  className="hover:text-ink-900"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  💊 약국찾기 — 심야·공휴일 약국
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://ev.gonggongmap.com"
+                  className="hover:text-ink-900"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ⚡ 전기차찾기 — 전기차 충전소
+                </a>
+              </li>
+              <li className="text-ink-400">🔜 5호 공공생활 지도 준비 중</li>
             </ul>
           </div>
 
@@ -74,8 +94,8 @@ export default function Footer() {
           <div>
             <p className="text-[13px] font-bold text-ink-900">데이터 출처</p>
             <p className="mt-2.5 text-[13px] leading-relaxed text-ink-500">
-              중앙응급의료센터 응급의료포털 E-Gen, 행정안전부·지방자치단체 전국주차장정보표준데이터(공공데이터포털).
-              공개 자료를 가공해 제공하며 실제 운영과 다를 수 있습니다.
+              중앙응급의료센터 응급의료포털 E-Gen, 행정안전부·지방자치단체 전국주차장정보표준데이터, 한국환경공단
+              전국전기차충전소표준데이터(공공데이터포털). 공개 자료를 가공해 제공하며 실제 운영과 다를 수 있습니다.
             </p>
             <a href={contactMailto("데이터 오류 제보")} className="mt-2 inline-block text-[12px] font-semibold text-brand-700 hover:underline">
               정보 오류 제보하기
@@ -84,9 +104,9 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 rounded-xl bg-ink-100/70 p-4 text-[12px] leading-relaxed text-ink-600">
-          <strong className="text-ink-800">안내</strong> · 이 사이트는 정보를 제공하는 곳이며 의료기관도, 주차장
-          운영 주체도 아닙니다. 응급 상황(호흡곤란, 경련, 의식 저하, 심한 출혈 등)에서는 즉시 119에 신고하세요.
-          운영 시간과 요금은 기관 사정으로 바뀔 수 있으므로 방문 전 전화 확인을 권장합니다.
+          <strong className="text-ink-800">안내</strong> · 이 사이트는 정보를 제공하는 곳이며 의료기관도, 주차장·약국·
+          충전소 운영 주체도 아닙니다. 응급 상황(호흡곤란, 경련, 의식 저하, 심한 출혈 등)에서는 즉시 119에
+          신고하세요. 운영 시간과 요금은 기관 사정으로 바뀔 수 있으므로 방문 전 전화 확인을 권장합니다.
         </div>
 
         <div className="mt-6 flex flex-col gap-2 border-t border-ink-200 pt-5 text-[12px] text-ink-500 sm:flex-row sm:items-center sm:justify-between">

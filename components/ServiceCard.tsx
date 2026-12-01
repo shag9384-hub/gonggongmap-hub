@@ -14,6 +14,18 @@ const ACCENT: Record<Service["accent"], { ring: string; badge: string; emoji: st
     emoji: "bg-accent-50",
     dot: "bg-accent-600",
   },
+  pharmacy: {
+    ring: "border-violet-100 hover:border-violet-600",
+    badge: "bg-violet-50 text-violet-700",
+    emoji: "bg-violet-50",
+    dot: "bg-violet-600",
+  },
+  ev: {
+    ring: "border-amber-100 hover:border-amber-600",
+    badge: "bg-amber-50 text-amber-700",
+    emoji: "bg-amber-50",
+    dot: "bg-amber-600",
+  },
   soon: {
     ring: "border-dashed border-ink-300 hover:border-ink-400",
     badge: "bg-ink-100 text-ink-600",

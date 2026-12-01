@@ -1,7 +1,7 @@
 export type ServiceStat = { label: string; value: string };
 
 export type Service = {
-  slug: "dalbit" | "parking" | "next";
+  slug: "dalbit" | "parking" | "pharmacy" | "ev" | "next";
   emoji: string;
   name: string;
   subtitle: string;
@@ -13,7 +13,7 @@ export type Service = {
   dataNote: string;
   updated: string;
   status: "live" | "soon";
-  accent: "moon" | "parking" | "soon";
+  accent: "moon" | "parking" | "pharmacy" | "ev" | "soon";
 };
 
 export const SERVICES: Service[] = [
@@ -66,26 +66,74 @@ export const SERVICES: Service[] = [
     accent: "parking",
   },
   {
+    slug: "pharmacy",
+    emoji: "💊",
+    name: "약국찾기",
+    subtitle: "전국 심야·공휴일·야간 운영 약국",
+    url: "https://pharmacy.gonggongmap.com",
+    href: "https://pharmacy.gonggongmap.com",
+    description:
+      "밤 10시가 넘었거나 일요일·공휴일에 처방전을 조제해야 할 때, 지금 문을 연 약국을 찾습니다. 전국 약국 24,953곳의 요일별 영업시간과 심야·공휴일 운영 여부, 전화번호를 시·도와 시·군·구별로 정리했습니다.",
+    stats: [
+      { label: "등록 약국", value: "24,953곳" },
+      { label: "심야 운영", value: "836곳" },
+      { label: "일요일 운영", value: "5,804곳" },
+    ],
+    bullets: [
+      "현재 시각 기준 영업 중 여부 표시",
+      "심야·일요일·공휴일 운영으로 골라 보기",
+      "전화 바로 연결·지도 길찾기",
+    ],
+    dataNote: "중앙응급의료센터 응급의료포털 E-Gen 약국 찾기 · 2026.11.30 수집",
+    updated: "2026-11-30",
+    status: "live",
+    accent: "pharmacy",
+  },
+  {
+    slug: "ev",
+    emoji: "⚡",
+    name: "전기차찾기",
+    subtitle: "전국 전기차 충전소 · 급속/완속·커넥터",
+    url: "https://ev.gonggongmap.com",
+    href: "https://ev.gonggongmap.com",
+    description:
+      "장거리 이동 전이나 충전이 급할 때, 남은 충전기와 출력까지 확인하고 갈 수 있습니다. 전국 공용 충전소 33,954곳과 충전기 98,481기를 급속·완속, 커넥터 타입, 운영기관별로 정리했습니다.",
+    stats: [
+      { label: "충전소", value: "33,954곳" },
+      { label: "공용 충전기", value: "98,481기" },
+      { label: "급속 충전기", value: "17,503기" },
+    ],
+    bullets: [
+      "급속·완속과 충전기 출력, 커넥터 확인",
+      "운영기관·이용 시간으로 골라 보기",
+      "지도 길찾기 바로 연결",
+    ],
+    dataNote: "한국환경공단 전국전기차충전소표준데이터·한국전력공사 충전소 현황 · 2026.12.01 수집",
+    updated: "2026-12-01",
+    status: "live",
+    accent: "ev",
+  },
+  {
     slug: "next",
     emoji: "🔜",
-    name: "3호 공공생활 지도",
+    name: "5호 공공생활 지도",
     subtitle: "다음 주제를 고르는 중입니다",
     url: null,
     href: "/contact",
     description:
-      "공공데이터로 풀 수 있는 생활 불편을 하나 더 찾고 있습니다. 문 연 약국, 무더위 쉼터, 공공 와이파이처럼 매일 쓰는 정보 중에서 다음 지도를 준비합니다.",
+      "공공데이터로 풀 수 있는 생활 불편을 하나 더 찾고 있습니다. 무더위·한파 쉼터, 공공 와이파이, 무인민원발급기처럼 매일 쓰는 정보 중에서 다음 지도를 준비합니다.",
     stats: [
       { label: "상태", value: "준비 중" },
       { label: "후보", value: "3가지" },
       { label: "공개", value: "순차" },
     ],
     bullets: [
-      "문 연 약국·야간 약국",
       "무더위·한파 쉼터",
-      "공공 와이파이·공공도서관",
+      "공공 와이파이",
+      "무인민원발급기",
     ],
     dataNote: "주제가 정해지면 이 자리에서 안내합니다",
-    updated: "2026-11-30",
+    updated: "2026-12-01",
     status: "soon",
     accent: "soon",
   },
