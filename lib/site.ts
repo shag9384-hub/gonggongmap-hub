@@ -1,3 +1,12 @@
+// 실제로 콘텐츠를 서비스하는 호스트는 www 하나다(비-www는 Vercel에서 308로 www에 넘긴다).
+// canonical·sitemap·robots가 308 리다이렉트 주소를 가리키지 않도록 표준 URL을 www로 통일한다.
+function canonicalOrigin(raw?: string): string {
+  const fallback = "https://www.gonggongmap.com";
+  const value = (raw || "").trim().replace(/\/$/, "");
+  if (!value) return fallback;
+  return value.replace(/^https?:\/\/gonggongmap\.com$/i, "https://www.gonggongmap.com");
+}
+
 export const SITE = {
   name: "공공맵",
   domain: "gonggongmap.com",
@@ -23,7 +32,7 @@ export const SITE = {
     "공공데이터포털",
     "생활 지도",
   ],
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://gonggongmap.com",
+  url: canonicalOrigin(process.env.NEXT_PUBLIC_SITE_URL),
   // 구글 애드센스 게시자 ID — 환경변수를 따로 설정하지 않아도 계정 기본값을 쓴다.
   adsenseId: process.env.NEXT_PUBLIC_ADSENSE_ID || "ca-pub-6276301031742679",
   // 광고 단위(AdSlot)는 실제 광고 슬롯 ID를 넣을 때까지 렌더링하지 않는다.
