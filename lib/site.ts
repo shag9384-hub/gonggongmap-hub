@@ -13,7 +13,7 @@ export const SITE = {
   tagline: "공공데이터로 찾는 생활 지도",
   title: "공공맵 — 공공데이터로 한눈에 찾는 생활 지도",
   description:
-    "달빛어린이병원, 무료 공영주차장, 문 연 약국, 전기차 충전소, 등록 캠핑장을 공공데이터로 정리한 생활 정보 허브입니다. 밤에 아이가 아플 때, 주말 나들이에 주차할 곳이 필요할 때, 늦은 밤 약국이나 캠핑장을 찾을 때 바로 쓸 수 있는 지도와 이용 가이드, 데이터 출처를 안내합니다.",
+    "달빛어린이병원, 무료 공영주차장, 문 연 약국, 전기차 충전소, 등록 캠핑장, 무인민원발급기를 공공데이터로 정리한 생활 정보 허브입니다. 밤에 아이가 아플 때, 주말 나들이에 주차할 곳이 필요할 때, 늦은 밤 약국이나 캠핑장을 찾을 때 바로 쓸 수 있는 지도와 이용 가이드, 데이터 출처를 안내합니다.",
   keywords: [
     "공공맵",
     "공공데이터",
@@ -29,6 +29,10 @@ export const SITE = {
     "캠핑장",
     "야영장",
     "오토캠핑",
+    "무인민원발급기",
+    "민원발급기",
+    "주민등록등본",
+    "가족관계증명서",
     "공공데이터포털",
     "생활 지도",
   ],
@@ -39,7 +43,7 @@ export const SITE = {
   adsenseUnitClient: process.env.NEXT_PUBLIC_ADSENSE_UNIT_CLIENT || "",
   contactEmail: "shag9384@gmail.com",
   github: "https://github.com/shag9384-hub",
-  updated: "2026-12-01",
+  updated: "2026-12-02",
   established: "2026년 11월",
 } as const;
 
@@ -73,6 +77,12 @@ export const SERVICES = {
     url: "https://camping.gonggongmap.com",
     emoji: "🏕️",
     category: "등록 캠핑장·야영장",
+  },
+  minwon: {
+    name: "민원발급기찾기",
+    url: "https://minwon.gonggongmap.com",
+    emoji: "🪪",
+    category: "무인민원발급기",
   },
 } as const;
 

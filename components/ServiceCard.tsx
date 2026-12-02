@@ -32,6 +32,12 @@ const ACCENT: Record<Service["accent"], { ring: string; badge: string; emoji: st
     emoji: "bg-emerald-50",
     dot: "bg-emerald-600",
   },
+  minwon: {
+    ring: "border-rose-100 hover:border-rose-600",
+    badge: "bg-rose-50 text-rose-700",
+    emoji: "bg-rose-50",
+    dot: "bg-rose-600",
+  },
   soon: {
     ring: "border-dashed border-ink-300 hover:border-ink-400",
     badge: "bg-ink-100 text-ink-600",

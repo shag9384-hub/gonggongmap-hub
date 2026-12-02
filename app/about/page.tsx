@@ -148,12 +148,21 @@ export default function AboutPage() {
                 camping.gonggongmap.com ↗
               </a>
             </div>
-            <div className="rounded-2xl border border-dashed border-ink-300 bg-ink-50 p-4">
-              <p className="text-[15px] font-extrabold text-ink-700">🔜 6호 공공생활 지도 — 준비 중</p>
+            <div className="rounded-2xl border border-ink-200 bg-white p-4">
+              <p className="text-[15px] font-extrabold text-ink-900">🪪 민원발급기찾기 — 무인민원발급기</p>
               <p className="mt-1 text-[13.5px] leading-[1.8] text-ink-600">
-                무더위·한파 쉼터, 공공 와이파이, 무인민원발급기처럼 매일 쓰는 정보 중에서 다음 주제를 고르고
-                있습니다. 같은 원칙(공개 데이터, 기준일 표시, 오류 제보)으로 만들 예정입니다.
+                전국 무인민원발급기 5,811곳(2026년 12월 2일 수집)의 위치와 운영시간을 시·도와 시·군·구별로
+                정리했습니다. 24시간 운영 2,091곳, 주말·공휴일 운영 3,915곳을 따로 골라 볼 수 있고, 기기별
+                가족관계증명서·등기사항증명서 발급 가능 여부와 지금 이용 가능 여부를 표시합니다.
               </p>
+              <a
+                href="https://minwon.gonggongmap.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-[12.5px] font-bold text-brand-700 hover:underline"
+              >
+                minwon.gonggongmap.com ↗
+              </a>
             </div>
           </div>
         </section>

@@ -71,7 +71,16 @@ export default function Footer() {
                   🏕️ 캠핑찾기 — 등록 캠핑장·야영장
                 </a>
               </li>
-              <li className="text-ink-400">🔜 6호 공공생활 지도 준비 중</li>
+              <li>
+                <a
+                  href="https://minwon.gonggongmap.com"
+                  className="hover:text-ink-900"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  🪪 민원발급기찾기 — 무인민원발급기
+                </a>
+              </li>
             </ul>
           </div>
 

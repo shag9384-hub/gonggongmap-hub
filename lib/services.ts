@@ -1,7 +1,7 @@
 export type ServiceStat = { label: string; value: string };
 
 export type Service = {
-  slug: "dalbit" | "parking" | "pharmacy" | "ev" | "camping" | "next";
+  slug: "dalbit" | "parking" | "pharmacy" | "ev" | "camping" | "minwon";
   emoji: string;
   name: string;
   subtitle: string;
@@ -13,7 +13,7 @@ export type Service = {
   dataNote: string;
   updated: string;
   status: "live" | "soon";
-  accent: "moon" | "parking" | "pharmacy" | "ev" | "camping" | "soon";
+  accent: "moon" | "parking" | "pharmacy" | "ev" | "camping" | "minwon" | "soon";
 };
 
 export const SERVICES: Service[] = [
@@ -138,28 +138,28 @@ export const SERVICES: Service[] = [
     accent: "camping",
   },
   {
-    slug: "next",
-    emoji: "🔜",
-    name: "6호 공공생활 지도",
-    subtitle: "다음 주제를 고르는 중입니다",
-    url: null,
-    href: "/contact",
+    slug: "minwon",
+    emoji: "🪪",
+    name: "민원발급기찾기",
+    subtitle: "전국 무인민원발급기 · 24시간/주말 운영시간",
+    url: "https://minwon.gonggongmap.com",
+    href: "https://minwon.gonggongmap.com",
     description:
-      "공공데이터로 풀 수 있는 생활 불편을 하나 더 찾고 있습니다. 무더위·한파 쉼터, 공공 와이파이, 무인민원발급기처럼 매일 쓰는 정보 중에서 다음 지도를 준비합니다.",
+      "주민등록등본이나 가족관계증명서가 갑자기 필요할 때, 지금 열려 있고 그 서류가 실제로 나오는 발급기를 찾습니다. 전국 무인민원발급기 5,811곳의 위치와 운영시간, 24시간·주말 운영 여부, 기기별 발급 가능 서류를 시·도와 시·군·구별로 정리했습니다.",
     stats: [
-      { label: "상태", value: "준비 중" },
-      { label: "후보", value: "3가지" },
-      { label: "공개", value: "순차" },
+      { label: "등록 발급기", value: "5,811곳" },
+      { label: "24시간 운영", value: "2,091곳" },
+      { label: "주말·공휴일", value: "3,915곳" },
     ],
     bullets: [
-      "무더위·한파 쉼터",
-      "공공 와이파이",
-      "무인민원발급기",
+      "현재 시각 기준 이용 가능 여부 표시",
+      "24시간·주말·공휴일 운영으로 골라 보기",
+      "가족관계증명서·등기부등본 발급 가능 여부 확인",
     ],
-    dataNote: "주제가 정해지면 이 자리에서 안내합니다",
-    updated: "2026-12-01",
-    status: "soon",
-    accent: "soon",
+    dataNote: "행정안전부 전국무인민원발급정보표준데이터(공공데이터포털) · 2026.12.2 수집",
+    updated: "2026-12-02",
+    status: "live",
+    accent: "minwon",
   },
 ];
 
