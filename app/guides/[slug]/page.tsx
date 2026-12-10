@@ -298,7 +298,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
               <div className="mt-2 space-y-1.5 text-[12.5px]">
                 {SERVICES.map((s) => (
                   <a key={s.slug} href={s.href} className="block font-semibold text-brand-700 hover:underline">
-                    {s.emoji} {s.name} — {s.subtitle}
+                    {s.emoji} {s.name}
                   </a>
                 ))}
               </div>
