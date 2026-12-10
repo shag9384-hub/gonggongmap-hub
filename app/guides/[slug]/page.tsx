@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GUIDES, guideBySlug, type Block } from "@/lib/guides";
+import { SERVICES } from "@/lib/services";
 import { SITE, absUrl } from "@/lib/site";
 import Breadcrumb, { breadcrumbJsonLd } from "@/components/Breadcrumb";
 import JsonLd from "@/components/JsonLd";
@@ -149,7 +150,13 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
     .filter((x): x is { b: Extract<Block, { type: "h2" }>; i: number } => x.b.type === "h2")
     .map((x) => ({ id: slugOfHeading(x.i), text: x.b.text }));
 
-  const others = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 2);
+  // 같은 주제의 글을 먼저 보여 주고, 모자라면 다른 주제로 채웁니다.
+  const sameCategory = GUIDES.filter((g) => g.slug !== guide.slug && g.category === guide.category);
+  const others = [
+    ...sameCategory,
+    ...GUIDES.filter((g) => g.slug !== guide.slug && g.category !== guide.category),
+  ].slice(0, 3);
+  const relatedService = guide.service ? SERVICES.find((s) => s.slug === guide.service) : undefined;
 
   return (
     <article className="wrap py-6 sm:py-8">
@@ -236,6 +243,24 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
             ))}
           </div>
 
+          {relatedService && (
+            <a
+              href={relatedService.href}
+              className="mt-8 block rounded-2xl border border-brand-300 bg-brand-50 px-5 py-4 hover:border-brand-500"
+            >
+              <p className="text-[12px] font-bold text-brand-700">관련 공공맵 서비스</p>
+              <p className="mt-1 text-[15.5px] font-extrabold text-brand-900">
+                <span aria-hidden="true">{relatedService.emoji}</span> {relatedService.name} — {relatedService.subtitle}
+              </p>
+              <p className="mt-1 text-[12.5px] leading-relaxed text-brand-900/80">
+                이 글에서 확인한 기준을 우리 동네 실제 목록과 대조해 보세요. {relatedService.dataNote}
+              </p>
+              <span className="mt-2 inline-block text-[12.5px] font-bold text-brand-700">
+                {relatedService.name} 열기 →
+              </span>
+            </a>
+          )}
+
           <aside className="mt-8 rounded-xl bg-ink-100/70 p-4 text-[12.5px] leading-relaxed text-ink-600">
             <strong className="text-ink-800">안내</strong> · 이 글은 공개된 자료와 제도를 정리한 정보이며, 의료
             진단이나 법률 판단을 대신하지 않습니다. 응급 상황에서는 즉시 119에 신고하세요. 글의 기준일은{" "}
@@ -271,15 +296,11 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
             <div className="rounded-xl border border-ink-200 bg-white p-4">
               <p className="text-[12.5px] font-extrabold text-ink-800">바로 찾아보기</p>
               <div className="mt-2 space-y-1.5 text-[12.5px]">
-                <a href="https://dalbit.gonggongmap.com" className="block font-semibold text-brand-700 hover:underline">
-                  🌙 달빛찾기 — 야간·휴일 소아 진료
-                </a>
-                <a
-                  href="https://parking.gonggongmap.com"
-                  className="block font-semibold text-brand-700 hover:underline"
-                >
-                  🅿️ 무료주차찾기 — 무료 공영주차장
-                </a>
+                {SERVICES.map((s) => (
+                  <a key={s.slug} href={s.href} className="block font-semibold text-brand-700 hover:underline">
+                    {s.emoji} {s.name} — {s.subtitle}
+                  </a>
+                ))}
               </div>
             </div>
 
@@ -301,7 +322,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
 
       <section className="mt-12 border-t border-ink-200 pt-8">
         <h2 className="text-[18px] font-extrabold tracking-tight text-ink-900">함께 읽으면 좋은 글</h2>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {others.map((g) => (
             <Link
               key={g.slug}
