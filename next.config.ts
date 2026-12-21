@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+  images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
   // 기본값은 .next. 로컬 검증 중 서버가 잡고 있는 빌드 폴더와 충돌하지 않도록
